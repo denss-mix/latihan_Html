@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitung Volume Balok & Kubus</title>
+</head>
+<body>
+  <h1>Hitung Volume Balok & Kubus</h1>
+
+  <form method="POST" action="proses.php">
+    <label>Pilih Bangun Ruang:</label>
+    <select name="jenis" id="jenis" onchange="ubahForm()">
+      <option value="balok">Balok</option>
+      <option value="kubus">Kubus</option>
+    </select>
+
+    <div id="formInput">
+      <!-- Default: Balok -->
+      <p><label>Panjang:</label><input type="number" step="any" name="panjang" required></p>
+      <p><label>Lebar:</label><input type="number" step="any" name="lebar" required></p>
+      <p><label>Tinggi:</label><input type="number" step="any" name="tinggi" required></p>
+    </div>
+
+    <button type="submit">Hitung Volume</button>
+  </form>
+
+  <script>
+    // Ubah input form sesuai pilihan bangun
+    function ubahForm() {
+      const jenis = document.getElementById("jenis").value;
+      const formInput = document.getElementById("formInput");
+
+      if (jenis === "balok") {
+        formInput.innerHTML = `
+          <p><label>Panjang:</label><input type="number" step="any" name="panjang" required></p>
+          <p><label>Lebar:</label><input type="number" step="any" name="lebar" required></p>
+          <p><label>Tinggi:</label><input type="number" step="any" name="tinggi" required></p>
+        `;
+      } else if (jenis === "kubus") {
+        formInput.innerHTML = `
+          <p><label>Sisi:</label><input type="number" step="any" name="sisi" required></p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
